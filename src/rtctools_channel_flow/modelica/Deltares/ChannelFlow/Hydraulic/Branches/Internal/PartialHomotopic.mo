@@ -20,7 +20,9 @@ partial model PartialHomotopic
   // Flow
   Modelica.Units.SI.VolumeFlowRate[n_level_nodes + 1] Q(each nominal = abs(Q_nominal));
   // Water level
-  Modelica.Units.SI.Position[n_level_nodes] H(min = cat(1, max(H_b[1], H_b[2]), max(H_b[1:n_level_nodes - 2], max(H_b[2:n_level_nodes - 1], H_b[3:n_level_nodes])), max(H_b[n_level_nodes - 1], H_b[n_level_nodes])));
+  // It starts at the nominal depth above the bottom: a start below the bottom would give a
+  // negative cross section.
+  Modelica.Units.SI.Position[n_level_nodes] H(start = H_b + nominal_depth[1:n_level_nodes], min = cat(1, max(H_b[1], H_b[2]), max(H_b[1:n_level_nodes - 2], max(H_b[2:n_level_nodes - 1], H_b[3:n_level_nodes])), max(H_b[n_level_nodes - 1], H_b[n_level_nodes])));
   // Array of Bottom Levels
   parameter Modelica.Units.SI.Position[n_level_nodes] H_b;
   // Length
