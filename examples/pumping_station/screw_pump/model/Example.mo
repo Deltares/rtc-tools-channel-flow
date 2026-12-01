@@ -5,13 +5,10 @@ model Example
     );
 
     model MyPump
-      extends Deltares.ChannelFlow.Hydraulic.Structures.PumpingStation.Pump;
-    end MyPump;
-
-    MyPump pump1(
-      power_coefficients = {{{    3934.844148583077,      11874.52561417293,       5631.284774553001},
-                      {    5912.865469672678,      -7108.321077407867,            0},
-                      {    2243.19274208466,            0,            0}}},
+      extends Deltares.ChannelFlow.Hydraulic.Structures.PumpingStation.Pump(
+        power_coefficients = {{{    3934.844148583077,      11874.52561417293,       5631.284774553001},
+                        {    5912.865469672678,      -7108.321077407867,            0},
+                        {    2243.19274208466,            0,            0}}},
 
       working_area = {{{         0,            0,            0},
                  {         -1,            0,            0},
@@ -35,7 +32,10 @@ model Example
                       {      -0.01674254053715328,         -0.007497393806440563,            0},
                       {      -0.005545864740397997,            0,            0}},
       head_option = -1
-    ) annotation(Placement(visible = true, transformation(origin = {26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      );
+    end MyPump;
+
+    MyPump pump1 annotation(Placement(visible = true, transformation(origin = {26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
     Deltares.ChannelFlow.Hydraulic.Structures.PumpingStation.Resistance resistance1(C=1.0) annotation(Placement(visible = true, transformation(origin = {-30, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   equation
     connect(HQUp, resistance1.HQUp) annotation(Line(points = {{-80, 0}, {-36, 0}, {-36, 0}, {-38, 0}}, color = {0, 0, 255}));

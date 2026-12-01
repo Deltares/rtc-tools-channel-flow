@@ -5,12 +5,9 @@ model Example
     );
 
     model MyPump
-      extends Deltares.ChannelFlow.Hydraulic.Structures.PumpingStation.Pump;
-    end MyPump;
-
-    MyPump pump1(
-      power_coefficients = {{{-39095.7484857 ,  66783.26438029},
-                             {  7281.58399033,       0.0}},
+      extends Deltares.ChannelFlow.Hydraulic.Structures.PumpingStation.Pump(
+        power_coefficients = {{{-39095.7484857 ,  66783.26438029},
+                               {  7281.58399033,       0.0}},
                             {{-27859.72396609,  52991.89678362},
                              {  6547.78028277,       0.0}},
                             {{-23247.11759041,  47371.07046571},
@@ -102,7 +99,10 @@ model Example
       working_area_direction = {-1, 1, 1, -1, -1, -1, -1, -1},
 
       minimum_on=3.0*3600
-    ) annotation(Placement(visible = true, transformation(origin = {26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+      );
+    end MyPump;
+
+    MyPump pump1 annotation(Placement(visible = true, transformation(origin = {26, 0}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   equation
     connect(HQUp, pump1.HQUp) annotation(Line(points = {{-80, 0}, {18, 0}}, color = {0, 0, 255}));
     connect(pump1.HQDown, HQDown) annotation(Line(points = {{34, 0}, {80, 0}}, color = {0, 0, 255}));

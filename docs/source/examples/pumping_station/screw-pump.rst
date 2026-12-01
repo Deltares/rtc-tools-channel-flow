@@ -37,7 +37,7 @@ modelica file, see ``Example.mo``:
 
 .. literalinclude:: ../../build/_stripped_examples/pumping_station/screw_pump/model/Example.mo
   :language: modelica
-  :lines: 12-39
+  :lines: 9-36
   :lineno-match:
 
 The interpretation and the calculation of these coefficients is explained in
